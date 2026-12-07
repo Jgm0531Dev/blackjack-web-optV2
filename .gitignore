@@ -19,3 +19,7 @@ tmp/
 # Variables de entorno
 .env
 .env.*
+
+# Dependencias y build (Vite)
+node_modules/
+dist/

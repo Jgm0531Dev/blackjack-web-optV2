@@ -17,6 +17,7 @@ Juega en línea: **https://jgm0531dev.github.io/blackjack-web-optV2/**
   - **Difícil:** busca superar al jugador con un mínimo de 17 puntos.
 - **Sistema de vidas** representado con corazones.
 - **Barajado aleatorio** del mazo con [Underscore.js](https://underscorejs.org/).
+- Código organizado en **módulos ES** con casos de uso documentados con **JSDoc**, empaquetado con **Vite**.
 - **Interfaz responsiva** con Bootstrap 5.
 - Cartas e imágenes locales, sin dependencias externas para el juego.
 
@@ -32,25 +33,48 @@ Juega en línea: **https://jgm0531dev.github.io/blackjack-web-optV2/**
 
 - HTML5
 - CSS3
-- JavaScript (ES6)
+- JavaScript (ES6, módulos)
+- [Vite](https://vite.dev/) (servidor de desarrollo y build)
 - [Bootstrap 5.3](https://getbootstrap.com/) (vía CDN)
-- [Underscore.js](https://underscorejs.org/)
+- [Underscore.js](https://underscorejs.org/) (vía npm)
+
+## 🚀 Ejecutar en local
+
+Necesitas [Node.js](https://nodejs.org/).
+
+```bash
+npm install       # instala Vite y Underscore
+npm run dev       # servidor de desarrollo
+npm run build     # genera la versión minificada en dist/
+npm run preview   # sirve dist/ para probar el build
+```
+
+Al hacer push a `main`, GitHub Actions construye el proyecto y lo publica en GitHub Pages (`.github/workflows/deploy.yml`).
 
 ## 📁 Estructura del proyecto
 
 ```
 blackjack-web-optV2/
 ├── index.html
-├── assets/
-│   ├── css/
-│   │   └── styles.css
-│   ├── img/
-│   │   └── Corazon-Cutout.png
-│   ├── cartas/          # Imágenes de las 52 cartas
-│   └── js/
-│       ├── juegos.js    # Lógica del juego
-│       └── underscore-min.js
-└── README.md
+├── main.js                      # Punto de entrada de Vite
+├── style.css
+├── vite.config.js
+├── package.json
+├── public/
+│   └── assets/
+│       ├── cartas/              # Imágenes de las 52 cartas
+│       └── img/
+│           └── Corazon-Cutout.png
+└── src/
+    └── blackjack/
+        ├── index.js             # Lógica del juego, modos, dificultad y vidas
+        └── usecases/
+            ├── index.js         # Archivo de barril
+            ├── crear-deck.js
+            ├── pedir-carta.js
+            ├── valor-carta.js
+            ├── crear-carta-html.js
+            └── turno-computadora.js
 ```
 
 ## 👤 Autor
