@@ -1,0 +1,72 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <header class="titulo">
+        Blackjack
+    </header>
+
+    <button id="btnModoJuego" class="btn btn-secondary btn-menu-principal" type="button">Modo de Juego</button>
+
+    <dialog id="modalInicio" class="modal-inicio">
+        <h2>Elige un modo de juego</h2>
+        <div class="d-grid gap-2">
+            <button id="btnModoInfinito" class="btn btn-primary" type="button">Modo infinito</button>
+            <button id="btnModoCompetitivo" class="btn btn-danger" type="button">Modo competitivo</button>
+        </div>
+    </dialog>
+    
+    <div class="row mt-2">
+        <div class="col text-center">
+
+            <button id="btnNuevoJuego" class="btn btn-danger">Nuevo Juego</button>
+            <button id="btnPedir" class="btn btn-primary">Pedir carta</button>
+            <button id="btnDetener" class="btn btn-primary">Detener</button>
+            <button id="btnSiguienteRonda" class="btn btn-success" disabled hidden>Siguiente Ronda</button>
+
+        </div>
+    </div>
+
+    <div id="selectorDificultad" class="row mt-2">
+        <div class="col text-center">
+            Dificultad:
+            <button id="btnFacil" class="btn btn-success" type="button" aria-pressed="false">Fácil</button>
+            <button id="btnMedio" class="btn btn-warning" type="button" aria-pressed="true">Medio</button>
+            <button id="btnDificil" class="btn btn-dark" type="button" aria-pressed="false">Difícil</button>
+            <span id="dificultadSeleccionada" class="ms-2">Seleccionada: Medio</span>
+        </div>
+    </div>
+
+    <div class="row container">
+        <div class="col">
+            <h1 class="encabezado-jugador">
+                <span>Jugador 1 - <small>0</small></span>
+                <span id="vidasJugador" class="corazones" aria-label="Vidas del jugador" hidden></span>
+            </h1>
+            <div id="jugador-cartas">
+
+            </div>
+        </div>
+    </div>
+
+        <div class="row container mt-2">
+        <div class="col">
+            <h1 class="encabezado-jugador">
+                <span>Computadora - <small>0</small></span>
+                <span id="vidasComputadora" class="corazones" aria-label="Vidas de la computadora" hidden></span>
+            </h1>
+            <div id="computadora-cartas">
+
+            </div>
+        </div>
+    </div>
+
+
+    <script src="assets/js/underscore-min.js"></script>
+    <script src="assets/js/juegos.js"></script>
+</body>
+</html>

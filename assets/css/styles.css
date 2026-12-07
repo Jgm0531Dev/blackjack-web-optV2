@@ -1,0 +1,73 @@
+html, body {
+    margin: 0px;
+    background-color: #2F4F30;
+    color: white;
+}
+
+.titulo{
+    text-align: center;
+    background-color: black;
+    color: white;
+    padding: 20px;
+    font-size: 25px;
+}
+
+.carta{
+    position: relative;
+    width: 150px;
+    left: 100px;
+    margin-left: -75px;
+}
+
+#computadora-cartas, #jugador-cartas{
+    height: 220px;
+}
+
+.btn-menu-principal{
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+}
+
+.modal-inicio{
+    width: min(90vw, 420px);
+    padding: 2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    color: #212529;
+}
+
+.modal-inicio::backdrop{
+    background: rgb(0 0 0 / 65%);
+}
+
+.modal-inicio h2{
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.encabezado-jugador{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.corazones{
+    display: inline-flex;
+    gap: 4px;
+}
+
+.corazones[hidden]{
+    display: none;
+}
+
+.corazon{
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+#btnSiguienteRonda[hidden]{
+    display: none;
+}
