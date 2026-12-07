@@ -4,7 +4,7 @@ Juego de **Blackjack (21)** desarrollado con HTML, CSS y JavaScript puro. Incluy
 
 ## 🎮 Demo
 
-Juega en línea: **https://__USUARIO__.github.io/blackjack-web-optV2/**
+Juega en línea: **https://jgm0531dev.github.io/blackjack-web-optV2/**
 
 ## ✨ Características
 
@@ -55,6 +55,6 @@ blackjack-web-optV2/
 
 ## 👤 Autor
 
-**Jorge** — [@__USUARIO__](https://github.com/__USUARIO__)
+**Jorge** — [@Jgm0531Dev](https://github.com/Jgm0531Dev)
 
 Proyecto desarrollado para la materia de **Web 2**.
