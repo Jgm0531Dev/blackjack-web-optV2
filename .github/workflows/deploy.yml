@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -40,6 +41,24 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: './dist'
+      # El servicio de artefactos es eventualmente consistente: deploy-pages@v5
+      # no reintenta y a veces no ve el artefacto recién subido. Esperamos a que
+      # esté disponible para evitar el error "No artifacts named github-pages".
+      - name: Wait for Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 30); do
+            count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages")] | length')
+            echo "Intento ${attempt}: ${count} artefacto(s) 'github-pages'"
+            if [ "${count}" -ge 1 ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::El artefacto 'github-pages' no apareció tras 60 s"
+          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
